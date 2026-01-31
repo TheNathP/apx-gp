@@ -1,0 +1,27 @@
+@use "sass:math";
+
+@function vw($px, $base: 1440) {
+  // Ici aussi, pour être parfait, on remplace la division
+  @return math.div($px, $base) * 100vw;
+}
+
+@function calculate-skew-offset($height, $angle) {
+  @if math.unit($angle) == "deg" {
+    // Ici aussi :
+    $angle: math.div($angle, 1deg);
+  }
+  
+  $angle-rad: $angle * 0.0174533;
+  
+  // Ici aussi :
+  $tan-value: math.div(math.sin($angle-rad), math.cos($angle-rad));
+  
+  // Ici aussi :
+  $height-value: math.div($height, 1px);
+
+  // LA LIGNE QUI FAIT L'ERREUR ACTUELLEMENT :
+  // Ancien code : @return ($height-value * $tan-value * 1px) / 2;
+  
+  // Nouveau code :
+  @return math.div($height-value * $tan-value * 1px, 2);
+}
